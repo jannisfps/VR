@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.XR;
-using UnityEngine.InputSystem;
 
 public class gun : MonoBehaviour
 {
@@ -13,7 +12,7 @@ public class gun : MonoBehaviour
 
     void Start()
     {
-        canvas = transform.GetChild(0);
+        canvas = transform.GetChild(0).gameObject;
         device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
     }
 
@@ -33,6 +32,6 @@ public class gun : MonoBehaviour
 
     void Fire()
     {  
-        Instantiate(prefab, transform.position, Quaternion.identity);
+        Instantiate(prefab, transform.position, transform.rotation);
     }
 }
